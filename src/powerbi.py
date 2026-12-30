@@ -110,9 +110,11 @@ def visual(folder, num, kind, title, roles, x,y,w,h, sort=None):
         query['sortDefinition']={'sort':[{'field':projection(sort)['field'],
             'direction':'Ascending' if sort=='Dates.Month' else 'Descending'}]}
     styles = {'title':prop({'show':literal('true'),'text':literal("'"+title+"'"),
-                           'fontSize':literal('12D'),'bold':literal('true')}),
+                           'fontColor':{'solid':{'color':literal("'#163B33'")}},
+                           'fontSize':literal('13D'),'bold':literal('true')}),
               'background':prop({'show':literal('true'),'transparency':literal('0D')}),
-              'border':prop({'show':literal('true'),'radius':literal('9D')})}
+              'border':prop({'show':literal('true'),'radius':literal('9D'),
+                             'color':{'solid':{'color':literal("'#CEDDD7'")}}})}
     v = {'visualType':kind,'query':query,'visualContainerObjects':styles}
     if kind=='slicer':
         v['objects']={'data':prop({'mode':literal("'Dropdown'")}),

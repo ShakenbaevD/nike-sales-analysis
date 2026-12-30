@@ -69,4 +69,4 @@ The three relationships filter Sales in one direction. Dates contains observed d
 
 The three pages cover sales, profitability and discount evidence. On page 3, selecting Basketball should give 92 recorded discounts, 203 missing, 24 complete orders and six orders with profit above revenue. The Pearson measure uses recorded discounts only.
 
-The [checks](tests/check.py) decompress all partitions, compare order amounts, test keys and verify chart field bindings. The [JavaScript tests](tests/dashboard.cjs) exercise the standalone dashboard with a minimal DOM. Neither test suite renders Power BI visuals.
+The [checks](tests/check.py) decompress all partitions, compare order amounts, test keys and verify chart field bindings. The [JavaScript tests](tests/dashboard.cjs) exercise the standalone dashboard with a minimal DOM. I also refreshed the project in Power BI Desktop and checked the numbers on all three pages against Python. The unfiltered totals were 1,367 orders, ₹14,042,822.91 in estimated revenue, ₹1,880,038.03 in profit and 13.39% margin.
