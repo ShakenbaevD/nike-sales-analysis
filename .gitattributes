@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.bim linguist-generated=true
+powerbi/**/definition/pages/** linguist-generated=true
+dashboard.html linguist-generated=true

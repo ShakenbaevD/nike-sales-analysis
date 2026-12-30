@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nike sales · India | Diyar Shakenbayev</title>
+<style>
+*{box-sizing:border-box}body{background:#eef0ee;color:#182824;margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1340px;margin:auto;padding:22px 3% 36px}
+header,article,.stats,aside,.filters{border-radius:16px}header{background:repeating-linear-gradient(115deg,transparent 0 15px,#ffffff0b 15px 16px) right top/32% 100% no-repeat,#102d28;color:white;padding:25px 30px}
+h1,h2,p{margin:0}h1{font-weight:700;letter-spacing:-.05em;font-size:clamp(36px,4.4vw,62px);line-height:1.12;margin:18px 0 10px}h1 span{color:#cdf66f}
+h2{font-size:20px;letter-spacing:-.025em;line-height:1.25}header p{color:#d6e6e0}.k,label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:#536b66}header .k{color:#cdf66f}
+.top,.actions,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+button,select{font:600 14px "Segoe UI",sans-serif;color:#163b33;cursor:pointer;border:1px solid #c8d3ce;padding:9px 10px;border-radius:8px;background:white;max-width:100%}
+button:hover,button:focus-visible,select:hover{border-color:#148066}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(190px,1.5fr) auto;gap:14px;align-items:end;padding:17px 0}
+label select{display:block;margin-top:5px;width:100%}#reset{color:white;background:#173e35}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#dce2df;overflow:hidden}
+.stats div{padding:16px 20px;background:white}.stats div:first-child{background:#d2f878}
+strong{letter-spacing:-.045em;font-size:clamp(24px,2.6vw,37px);display:block;line-height:1.4}
+small,.sub,footer,summary{color:#516963;font-size:13px}.stats small{display:block}.stats .k{color:#355249}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin:14px 0}
+article{padding:21px;background:#fff;min-width:0}article .sub{margin:7px 0 0}
+svg{width:100%;display:block;margin:12px 0 0;overflow:visible;font-family:inherit;font-size:12px}
+#trend rect:hover,#rank rect:hover{fill:#e17643}#scatter circle:hover{stroke:#172723;stroke-width:2;opacity:1}
+.chart{display:flex;align-items:center;min-height:185px}#tip{position:fixed;pointer-events:none;max-width:240px;white-space:pre-line;border-radius:8px;background:#102d28;color:white;padding:9px 12px;font-size:13px;z-index:2;box-shadow:0 4px 11px #14251c33}
+aside{background:#12372f;color:#fff;padding:24px}aside .k{color:#cdf66f}aside h2{font-size:26px;margin:12px 0}aside p{color:#deeae6;margin-top:12px}
+aside b{color:#cdf66f}#check{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0 8px}#check div{border-top:1px solid #55746c;padding-top:10px;font-size:13px}
+#check strong{font-size:27px}
+.scroll{overflow:auto;margin:12px 0}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:14px}
+td,th{padding:10px 12px;border-bottom:1px solid #e4eae6}th:first-child,td:first-child{text-align:left}th{color:#49635a;font-weight:600;background:#f4f7f5}
+tbody tr:hover{background:#f4fbeb}summary{cursor:pointer;font-weight:700}details{margin:18px 0;font-size:14px}details p{margin-top:10px}a{color:inherit}footer{padding-top:5px}#empty{padding:22px;background:#fff1d6;border-radius:12px;margin:14px 0}
+[hidden]{display:none!important}
+@media(max-width:940px){.grid{grid-template-columns:1fr}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}.chart{min-height:0}}
+@media(max-width:570px){.filters{grid-template-columns:1fr 1fr;gap:9px}.stats div,article,aside,header{padding:14px}.stats small{font-size:12px}h2{font-size:18px}.k,label{letter-spacing:.05em}button,select{font-size:13px}.stats strong{font-size:22px}main{padding:12px 3%}#check{gap:6px}.grid{gap:10px}svg{font-size:14px}}
+</style></head>
+<body><main>
+<header>
+<div class="top k"><span>/// &nbsp; Retail analytics &nbsp; / &nbsp; India</span><span>Jul 2023 – Jul 2025</span></div>
+<h1>Nike sales <span>in focus</span></h1>
+<p>Explore sales, margins and the limits of the discount data. &nbsp;·&nbsp; Synthetic coursework sample</p>
+</header>
+<div class="filters">
+<label>Year<select id="year"></select></label><label>City<select id="city"></select></label>
+<label>Channel<select id="channel"></select></label><label>Product line<select id="line"></select></label>
+<label>Data quality<select id="scope"><option value="all">All course orders</option><option value="observed">Discount recorded</option><option value="complete">All inputs recorded</option><option value="flag">Profit ≤ revenue</option><option value="unique">Unique source IDs</option></select></label>
+<button id="reset">Reset filters</button></div>
+<div id="empty" hidden role="status">No orders match these filters. Try another city or reset the filters.</div>
+<div id="panel">
+<div class="stats" aria-live="polite" id="stats"></div>
+<div class="grid">
+<article><div class="top"><h2>Monthly performance</h2><select id="trendBy" aria-label="Monthly metric"><option value="rev">Revenue</option><option value="profit">Profit</option><option value="n">Orders</option></select></div>
+<div id="trend" class="chart"></div>
+<p class="sub" id="period"></p></article>
+<article><div class="top"><h2>Product lines</h2><select id="rankBy" aria-label="Rank lines by"><option value="profit">Total profit</option><option value="avg">Profit / order</option><option value="margin">Margin</option><option value="rev">Revenue</option></select></div>
+<div id="rank" class="chart"></div><p class="sub" id="leader"></p></article>
+<article><div class="top"><h2>Discount vs. order profit</h2><span class="k" id="corr"></span></div>
+<p class="sub" id="pairCount"></p><div id="scatter" class="chart"></div>
+<p class="sub">Each dot represents an order with a recorded discount. Orange marks a loss. Missing discounts stay out of this chart.</p></article>
+<aside><div class="k">Basketball &nbsp; / &nbsp; Full study · fixed comparison</div>
+<h2>Should the team cut discounts?</h2>
+<p>Keep the current policy pending a test. For 203 of 295 Basketball orders the original discount was missing. The course export filled those gaps with zero.</p>
+<div id="check"></div>
+<p>Both 95% intervals include zero. There is little evidence of a linear relationship. Order size and product mix could also affect profit.</p>
+<p><b>Next test</b> &nbsp;Randomize eligible shoppers to two offer levels and measure profit per shopper, including those who buy nothing.</p></aside>
+</div>
+<article><div class="top"><h2>Breakdown</h2><div class="actions"><select id="group" aria-label="Table grouping"><option value="line">Product line</option><option value="product">Product</option><option value="city">City</option><option value="channel">Channel</option><option value="month">Month</option></select><button id="download">Export CSV ↓</button></div></div>
+<div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<p id="quality" class="sub"></p>
+</article>
+<article style="margin-top:14px">
+<div class="top"><h2>How much does the discount assumption matter?</h2><b id="assume"></b></div>
+<p class="sub">For orders with no discount on file, replace the assumed zero with a rate of your choice. Recorded values stay fixed. This affects only the estimate below.</p>
+<input aria-label="Assumed discount for missing values" type="range" min="0" max="50" step="1" value="20" id="scenario" style="width:100%;accent-color:#128470;margin:18px 0 6px">
+<p id="whatif" aria-live="polite"></p>
+<p class="sub">This arithmetic check holds units and prices fixed. It cannot predict demand or the effect of a promotion on profit.</p>
+</article></div>
+<details><summary>How to read these estimates</summary>
+<p>Revenue = units × list price × (1 − discount). Missing quantities and prices use product-line medians. The baseline treats missing discounts as zero. Profit comes from the course export. Margin divides summed profit by summed revenue. Undefined ratios appear as a dash.</p>
+<p>“All inputs recorded” requires original price, quantity and discount. “Unique source IDs” excludes IDs that appeared more than once. “Profit ≤ revenue” excludes apparent inconsistencies. These filters apply to the course sample. The dark comparison panel stays fixed.</p>
+<p>Monthly coverage changes sharply in August 2024. July 2023 and July 2025 are partial. A gap means no matching records. The charts measure sample activity and cannot establish seasonality or company performance.</p>
+<p>Intervals in the fixed panel are percentile intervals from 5,000 order-level bootstrap resamples. Correlation requires variation in both variables. The explorer suppresses correlations for fewer than three pairs.</p>
+</details>
+<footer><span>Diyar Shakenbayev &nbsp; / &nbsp; Data Visualization · Narxoz University</span><a href="https://github.com/ShakenbaevD/nike-sales-analysis">Methods and source files ↗</a></footer>
+</main><div id="tip" hidden></div>
+<script>
+'use strict';
+const source=__PAYLOAD__;
+const rows=source.rows.map(a=>Object.fromEntries(source.keys.map((k,i)=>[k,a[i]])));
+for(const r of rows){r.month=r.date.slice(0,7);r.year=r.date.slice(0,4)}
+const $=id=>document.getElementById(id),txt=(id,v)=>$(id).textContent=v,html=(id,v)=>$(id).innerHTML=v;
+const fmt=(v,d=0)=>v==null?'—':v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=v=>v==null?'—':fmt(v*100,2)+'%';
+const compact=v=>Math.abs(v)>=1e6?fmt(v/1e6,2)+'M':Math.abs(v)>=1000?fmt(v/1000,1)+'k':fmt(v);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const levels=(a,k)=>[...new Set(a.map(r=>r[k]))].sort();
+const total=(a,k)=>a.reduce((s,r)=>s+r[k],0);
+const full=r=>!r.missing_units&&!r.missing_price&&!r.missing_discount;
+const rules={all:()=>true,observed:r=>!r.missing_discount,complete:full,flag:r=>r.profit<=r.revenue,unique:r=>!r.repeated_id};
+const dims=['year','city','channel','line'];
+function stats(a){
+ const n=a.length,rev=total(a,'revenue'),profit=total(a,'profit');
+ return {n,rev,profit,margin:rev?profit/rev:null,avg:n?profit/n:null,known:n-total(a,'missing_discount'),issues:a.filter(x=>x.profit>x.revenue).length};
+}
+function groups(a,k){return levels(a,k).map(key=>({key,...stats(a.filter(x=>x[k]===key))}))}
+function corr(a){
+ if(a.length<3)return null;
+ let x=total(a,'discount')/a.length,y=total(a,'profit')/a.length,xx=0,yy=0,xy=0;
+ for(const r of a){let u=r.discount-x,v=r.profit-y;xx+=u*u;yy+=v*v;xy+=u*v}
+ return xx*yy>1e-14?xy/Math.sqrt(xx*yy):null;
+}
+const ink='#163b33',green='#11816b',muted='#556d66',grid='#dfe8e3',orange='#d45828';
+const label=(x,y,t,anchor='start',fill=muted,w=500)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+fill+'" font-weight="'+w+'">'+esc(t)+'</text>';
+const line=(x,y,x2,y2,color=grid)=>'<path d="M'+x+' '+y+'L'+x2+' '+y2+'" stroke="'+color+'" fill="none"/>';
+const svg=(w,h,body,desc)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(desc)+'">'+body+'</svg>';
+const rect=(x,y,w,h,c,hint)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'" data-tip="'+esc(hint)+'"/>';
+function scale(vals,minRange=1){
+ const low=Math.min(0,...vals),high=Math.max(0,...vals),span=high-low||minRange;
+ const base=10**Math.floor(Math.log10(span/4)),step=[1,2,2.5,5,10].find(x=>x*base>=span/4)*base;
+ const lo=Math.floor(low/step)*step,hi=Math.ceil(high/step)*step||(!lo?step:0);
+ return {lo,hi,step,f:v=>(v-lo)/(hi-lo)};
+}
+function trend(a,k,year){
+ const months=levels(rows.filter(r=>!year||r.year===year),'month');
+ const by=groups(a,'month'),s=scale(by.map(g=>g[k])),y=v=>194-177*s.f(v),dx=522/months.length;
+ let out='',peak=by.reduce((p,g)=>p[k]>=g[k]?p:g);
+ for(let i=s.lo;i<=s.hi+1e-7;i+=s.step)out+=line(61,y(i),587,y(i),i===0?'#a1b6ae':grid)+label(54,y(i)+4,k==='n'&&!Number.isInteger(i)?'':compact(i),'end');
+ months.forEach((m,i)=>{
+  let g=by.find(t=>t.key===m),x=63+i*dx;
+  if(g){let v=g[k];out+=rect(x+dx*.1,Math.min(y(v),y(0)),dx*.8,Math.max(.5,Math.abs(y(v)-y(0))),v<0?orange:g===peak?ink:'#52b59b',m+' · '+fmt(v,k==='n'?0:2)+'\n'+g.n+' orders')}
+  if(!(i%(months.length>12?4:2)))out+=label(x+dx*.5,218,['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m.slice(5)-1]+' ’'+m.slice(2,4),'middle');
+ });
+ return svg(610,232,out,'Monthly '+k+' by order date');
+}
+function rank(a,k){
+ const g=groups(a,'line').sort((x,y)=>(y[k]??-Infinity)-(x[k]??-Infinity)),s=scale(g.map(x=>x[k]||0)),x=v=>100+235*s.f(v);
+ let out=line(x(0),6,x(0),181);
+ g.forEach((b,i)=>{let y=11+36*i,v=b[k],t=k==='margin'?pct(v):v==null?'—':compact(v);
+ out+=label(0,y+15,b.key,'start',ink,600)+label(430,y+15,t,'end',ink,650);
+ if(v!=null)out+=rect(Math.min(x(v),x(0)),y,Math.abs(x(v)-x(0)),21,v<0?orange:i===0?ink:'#52b59b',b.key+' · '+(k==='margin'?t:fmt(v,2))+'\n'+b.n+' orders');
+ });
+ return svg(434,190,out,'Product line ranking by '+k);
+}
+function scatter(a){
+ if(!a.length)return '<p>No recorded discounts in this selection.</p>';
+ let out='',y=v=>180-160*(v+1500)/5500;
+ for(let i=-1000;i<=4000;i+=1000)out+=line(55,y(i),585,y(i),i?grid:'#77988f')+label(48,y(i)+4,compact(i),'end');
+ for(let i=0;i<=100;i+=20)out+=label(55+5.3*i,203,i+'%','middle');
+ for(const r of a)out+='<circle cx="'+(55+r.discount*530)+'" cy="'+y(r.profit)+'" r="4" fill="'+(r.profit<0?orange:green)+'" opacity=".68" data-tip="'+esc(r.product+' · '+r.city+'\nDiscount '+pct(r.discount)+' · Profit ₹'+fmt(r.profit,2))+'"/>';
+ return svg(610,214,out,'Recorded discount on the horizontal axis and profit in rupees on the vertical axis');
+}
+let table=[];
+function render(){
+ const a=rows.filter(r=>dims.every(k=>!$(k).value||r[k]===$(k).value)&&rules[$('scope').value](r));
+ $('empty').hidden=!!a.length;$('panel').hidden=!a.length;table=[];
+ if(!a.length)return;
+ const z=stats(a),t=$('trendBy').value,k=$('rankBy').value,group=$('group').value;
+ const assumed=Number($('scenario').value)/100;
+ const missing=a.filter(x=>x.missing_discount),change=total(missing,'revenue')*assumed;
+ txt('assume',fmt(assumed*100)+'% assumed discount');
+ txt('whatif',missing.length?'The adjustment is −₹'+fmt(change,2)+'. Estimated revenue is ₹'+fmt(z.rev-change,2)+' across this selection ('+fmt(missing.length)+' missing discounts).':'All selected orders have a recorded discount. Revenue stays at ₹'+fmt(z.rev,2)+'.');
+ const cards=[['Revenue','₹'+compact(z.rev),'₹'+fmt(z.rev,2)+' estimated'],['Profit','₹'+compact(z.profit),'₹'+fmt(z.avg,2)+' per order'],['Profit margin',pct(z.margin),'Total profit / revenue'],['Orders',fmt(z.n),fmt(z.known)+' recorded discounts']];
+ html('stats',cards.map(([title,v,n])=>'<div><span class="k">'+title+'</span><strong>'+v+'</strong><small>'+n+'</small></div>').join(''));
+ html('trend',trend(a,t,$('year').value));html('rank',rank(a,k));
+ txt('period',(t==='n'?'Orders':'INR')+' · Sample coverage varies. The first and last months of the study are partial.');
+ txt('leader',k==='margin'?'Total profit divided by estimated revenue.':k==='avg'?'INR per order · Adjusts for differences in order count.':'INR · Hover or tap a bar for exact amounts.');
+ const paired=a.filter(r=>!r.missing_discount),r=corr(paired);
+ txt('corr','Pearson r = '+(r==null?'—':r.toFixed(3)));
+ txt('pairCount',paired.length+' of '+a.length+' orders · Profit in INR vs. discount rate');
+ html('scatter',scatter(paired));
+ const columns=[group,'Orders','Revenue (₹)','Profit (₹)','Margin (%)','Profit / order (₹)','Discount known','Profit > revenue'];
+ html('head','<tr>'+columns.map(c=>'<th>'+esc(c[0].toUpperCase()+c.slice(1))+'</th>').join('')+'</tr>');
+ table=[columns];
+ html('body',groups(a,group).map(b=>{
+ let row=[b.key,b.n,b.rev,b.profit,b.margin==null?null:b.margin*100,b.avg,b.known,b.issues];
+ table.push(row.map((v,i)=>i>=2&&i<=5&&v!=null?v.toFixed(2):v));
+ return '<tr>'+row.map((v,i)=>'<td>'+(i===0?esc(v):fmt(v,i>=2&&i<=5?2:0))+'</td>').join('')+'</tr>';
+ }).join(''));
+ txt('quality',a.filter(full).length+' of '+z.n+' orders have recorded units, price and discount. '+z.issues+' show profit above estimated revenue.');
+}
+for(const k of dims)html(k,'<option value="">All</option>'+levels(rows,k).map(t=>'<option>'+esc(t)+'</option>').join(''));
+for(const k of [...dims,'group','scope','trendBy','rankBy'])$(k).onchange=render;
+$('scenario').oninput=render;
+$('reset').onclick=()=>{$('scenario').value='20';for(const k of dims)$(k).value='';$('scope').value='all';$('group').value='line';$('rankBy').value='profit';$('trendBy').value='rev';render()};
+$('download').onclick=()=>{
+ const data=table.map(row=>row.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+data],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='sales-by-'+$('group').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+function tip(e){
+ const text=e.target.dataset?.tip,el=$('tip');el.hidden=!text;if(!text)return;
+ el.textContent=text;el.style.left=Math.max(3,Math.min(innerWidth-el.offsetWidth-8,e.clientX+10))+'px';el.style.top=Math.max(4,e.clientY-el.offsetHeight-10)+'px';
+}
+document.addEventListener('pointermove',tip);document.addEventListener('pointerdown',tip);
+document.addEventListener('scroll',()=>$('tip').hidden=true);
+html('check',source.checks.slice(0,2).map((x,i)=>'<div>'+(i?'Recorded only':'Zero-filled')+' · '+x.basketball+'<strong>r = '+x.pearson_r.toFixed(3)+'</strong>95% CI ['+x.lower95.toFixed(2)+', '+x.upper95.toFixed(2)+']</div>').join(''));
+render();
+</script></body></html>

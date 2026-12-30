@@ -1,0 +1,16 @@
+{
+  "name": "Retail",
+  "dataColors": [
+    "#128470",
+    "#193A34",
+    "#E5904C",
+    "#9BCD65",
+    "#536EB5"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#173A33",
+  "tableAccent": "#128470",
+  "good": "#167963",
+  "bad": "#BF512E",
+  "neutral": "#C58D20"
+}

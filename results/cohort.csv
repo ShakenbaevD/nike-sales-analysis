@@ -1,0 +1,7 @@
+step,removed,remaining
+Source rows,0,2500
+Keep first occurrence of each ID,114,2386
+Require date,582,1804
+Exclude nonpositive units,305,1499
+Exclude out-of-range discounts,113,1386
+Match course cohort (inferred rule),19,1367

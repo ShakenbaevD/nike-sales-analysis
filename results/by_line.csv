@@ -1,0 +1,6 @@
+line,orders,revenue,profit,margin_pct,profit_per_order,loss_orders,observed_discounts,complete_inputs,profit_gt_revenue
+Basketball,295,3287052.29,386558.24,11.76,1310.37,72,92,24,6
+Lifestyle,278,3430039.57,388567.6,11.328,1397.73,71,63,9,5
+Running,244,1956526.84,341836.09,17.472,1400.97,60,62,10,14
+Soccer,263,2987413.41,383162.95,12.826,1456.89,59,71,20,6
+Training,287,2381790.79,379913.15,15.951,1323.74,62,86,20,12

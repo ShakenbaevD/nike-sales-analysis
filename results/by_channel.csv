@@ -1,0 +1,3 @@
+channel,orders,revenue,profit,margin_pct,profit_per_order,loss_orders,observed_discounts,complete_inputs,profit_gt_revenue
+Online,681,7131302.63,928054.67,13.014,1362.78,164,182,41,23
+Retail,686,6911520.28,951983.36,13.774,1387.73,160,192,42,20

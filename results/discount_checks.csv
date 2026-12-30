@@ -1,0 +1,7 @@
+sample,all_lines,basketball,pearson_r,lower95,upper95
+Course export,1367,295,0.0038,-0.1126,0.1231
+Discount recorded,374,92,0.0548,-0.1517,0.2556
+All pricing inputs recorded,83,24,0.045,-0.3857,0.4615
+Profit <= revenue,1324,289,-0.0607,-0.1684,0.0549
+No conflicting IDs,1348,292,-0.0006,-0.1155,0.1173
+"Before last exclusions, discount recorded",393,94,0.0671,-0.136,0.2591
